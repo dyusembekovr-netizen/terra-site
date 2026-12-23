@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ dish.name }} — TERRA{% endblock %}
+{% block content %}
+<section class="wrap">
+  <a class="back" href="/menu">← Мәзірге оралу</a>
+  <div class="two top" style="margin-top:50px">
+    <div>
+      <span class="eb">{{ dish.category_name }}</span>
+      <h1 style="margin:20px 0;font-size:clamp(2.4rem,5vw,4.5rem)">{{ dish.name }}</h1>
+      <p class="lead">{{ dish.description }}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+      <h2 style="color:var(--a)">{{ dish.price|price }}</h2>
+      <div class="row-actions">
+        <form method="post" action="/cart/add/{{ dish.id }}">
+          <input type="hidden" name="next_url" value="/dish/{{ dish.id }}">
+          <button class="btn fill" type="submit">Себетке қосу</button>
+        </form>
+        <form method="post" action="/favorites/toggle/{{ dish.id }}">
+          <input type="hidden" name="next_url" value="/dish/{{ dish.id }}">
+          <button class="fav {% if dish.id in fav_ids %}on{% endif %}" type="submit" title="Таңдаулы">
+            {% if dish.id in fav_ids %}♥{% else %}♡{% endif %}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

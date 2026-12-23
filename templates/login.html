@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Кіру — TERRA{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="img" style="--i:url(/static/img/login.jpg)">
+    <span class="eb" style="color:#d9b58a">TERRA қауымдастығы</span>
+    <h2>Әр кештің<br><em>өз тарихы бар</em></h2>
+    <p>Жеке кабинетте брондауларыңыз бен таңдаулы тағамдарыңызды бір жерден қадағалаңыз.</p>
+  </div>
+  <div class="form">
+    <form method="post" action="/login" novalidate>
+      <span class="eb">Жеке кабинет</span>
+      <h1>Қайта<br><em>қош келдіңіз</em></h1>
+      <p>Электрондық поштаңыз бен құпиясөзіңізді енгізіңіз.</p>
+
+      {% if error %}<p class="err" style="margin-top:16px">{{ error }}</p>{% endif %}
+
+      <label class="f">
+        <span>Электрондық пошта</span>
+        <input type="email" name="email" value="{{ email }}" placeholder="name@example.com" required>
+      </label>
+
+      <label class="f">
+        <span>Құпиясөз</span>
+        <input type="password" name="password" placeholder="Құпиясөзіңіз" required>
+        <button id="eye" type="button">Көрсету</button>
+      </label>
+
+      <button class="sub" type="submit">Кіру</button>
+      <p class="alt">Аккаунтыңыз жоқ па? <a href="/register">Тіркелу</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}

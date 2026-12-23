@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Себет — TERRA{% endblock %}
+{% block content %}
+<section class="wrap" style="padding-bottom:30px">
+  <span class="eb">Тапсырыс</span>
+  <h1 style="margin-top:20px">Менің<br><em>себетім</em></h1>
+  {% if ordered %}
+    <p class="ok-msg">Тапсырысыңыз қабылданды! Рақмет!</p>
+  {% endif %}
+</section>
+
+<section class="wrap" style="padding-top:0">
+  {% if items %}
+  <div class="list">
+    {% for item in items %}
+    <div class="row">
+      <div>
+        <span class="eb">{{ item.category_name }}</span>
+        <h3><a href="/dish/{{ item.id }}">{{ item.name }}</a></h3>
+        <small>{{ item.price|price }} × {{ item.quantity }}</small>
+      </div>
+      <b>{{ item.subtotal|price }}</b>
+      <div class="row-actions">
+        <div class="qty-box">
+          <form method="post" action="/cart/decrease/{{ item.id }}">
+            <button class="fav" type="submit">−</button>
+          </form>
+          <span>{{ item.quantity }}</span>
+          <form method="post" action="/cart/add/{{ item.id }}">
+            <input type="hidden" name="next_url" value="/cart">
+            <button class="fav" type="submit">+</button>
+          </form>
+        </div>
+        <form method="post" action="/cart/remove/{{ item.id }}">
+          <button class="fav on" type="submit" title="Жою">✕</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="cart-total">
+    <h2>Барлығы: <em>{{ total|price }}</em></h2>
+    <form method="post" action="/cart/checkout">
+      <button class="btn fill" type="submit">Тапсырысты рәсімдеу</button>
+    </form>
+  </div>
+  {% else %}
+    <p class="empty">Себетіңіз бос.</p>
+    <a class="btn" style="margin-top:24px" href="/menu">Мәзірге өту</a>
+  {% endif %}
+</section>
+{% endblock %}

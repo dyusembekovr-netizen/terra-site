@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Тіркелу — TERRA{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="img" style="--i:url(/static/img/login.jpg)">
+    <span class="eb" style="color:#d9b58a">TERRA қауымдастығы</span>
+    <h2>Бізге<br><em>қосылыңыз</em></h2>
+    <p>Жеке кабинетте себетіңізді, таңдаулы тағамдарыңыз бен брондауларыңызды сақтаңыз.</p>
+  </div>
+  <div class="form">
+    <form method="post" action="/register" novalidate>
+      <span class="eb">Тіркелу</span>
+      <h1>Жаңа<br><em>аккаунт</em></h1>
+      <p>Тіркелу үшін атыңызды, поштаңызды және құпиясөзді енгізіңіз.</p>
+
+      <label class="f">
+        <span>Аты-жөні</span>
+        <input type="text" name="username" value="{{ form_data.username|default('') }}" placeholder="Есіміңіз" required>
+        {% if errors.username %}<small class="err">{{ errors.username }}</small>{% endif %}
+      </label>
+
+      <label class="f">
+        <span>Электрондық пошта</span>
+        <input type="email" name="email" value="{{ form_data.email|default('') }}" placeholder="name@example.com" required>
+        {% if errors.email %}<small class="err">{{ errors.email }}</small>{% endif %}
+      </label>
+
+      <label class="f">
+        <span>Құпиясөз (кемінде 6 таңба және 1 сан)</span>
+        <input type="password" name="password" placeholder="Мысалы: terra2026" required>
+        <button id="eye" type="button">Көрсету</button>
+        {% if errors.password %}<small class="err">{{ errors.password }}</small>{% endif %}
+      </label>
+
+      <button class="sub" type="submit">Тіркелу</button>
+      <p class="alt">Аккаунтыңыз бар ма? <a href="/login">Кіру</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}

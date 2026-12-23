@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}TERRA туралы{% endblock %}
+{% block content %}
+<section class="wrap" style="background:linear-gradient(120deg,#0f1a16,#18241f);min-height:70vh;display:flex;flex-direction:column;justify-content:center">
+  <span class="eb">TERRA туралы</span>
+  <h1 style="margin:26px 0">Табиғаттан<br><em>туған дәм</em></h1>
+  <p class="lead">Біз жергілікті өнімдерді, маусым ырғағын және ашық оттың шынайы дәмін бір дастарханда топтастырамыз.</p>
+</section>
+
+<section class="light wrap">
+  <div class="two top">
+    <div>
+      <span class="eb">Біздің ұстаным</span>
+      <h2 style="margin-top:22px">Әр өнімнің<br><em>өз тарихы бар</em></h2>
+    </div>
+    <div>
+      <p>TERRA — табиғи дәмді жаңа қырынан ашатын авторлық мейрамхана. Біз шағын шаруашылықтармен тікелей жұмыс істеп, асүйде өнімнің табиғи сипатын сақтаймыз.</p>
+      <br>
+      <p>Мәзір жыл мезгіліне қарай жаңарады. Сондықтан әр сапар — жаңа дәм, жаңа әсер және өнімнің шыққан тегіне құрмет.</p>
+    </div>
+  </div>
+</section>
+
+<div class="split">
+  <div>
+    <span class="eb">Бас аспаз</span>
+    <h2>Кемаль<br><em>Аксой</em></h2>
+    <p class="lead">Оның асүйінде күрделі техника қарапайым әрі таза дәмге қызмет етеді. Негізгі құралдары — от, уақыт және ингредиентке деген ұқыптылық.</p>
+    <a class="btn" href="/menu">Мәзірді көру</a>
+  </div>
+  <div class="img" style="--i:url(/static/img/chef.jpg);--o:.05"></div>
+</div>
+
+<section class="cta img" style="--i:url(/static/img/table.jpg);--o:.6">
+  <span class="eb">Үстеліңіз дайын</span>
+  <h2>Кешкі асқа<br><em>кездесейік</em></h2>
+  <a class="btn fill" href="/contact#form">Үстелге тапсырыс беру</a>
+</section>
+{% endblock %}

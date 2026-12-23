@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Іздеу — TERRA{% endblock %}
+{% block content %}
+<section class="wrap" style="padding-bottom:30px">
+  <span class="eb">Мәзір бойынша іздеу және сүзгі</span>
+  <h1 style="margin-top:20px">Іздеу<br><em>нәтижелері</em></h1>
+</section>
+
+<section class="wrap" style="padding-top:10px">
+  <form class="add search-bar" method="get" action="/search">
+    <label>
+      <span>Атауы немесе құрамы</span>
+      <input type="search" name="q" value="{{ q }}" placeholder="Мысалы: үйрек, палтус, қызылша">
+    </label>
+    <label>
+      <span>Санат</span>
+      <select name="category">
+        <option value="">Барлық санаттар</option>
+        <option value="1" {% if category == '1' %}selected{% endif %}>Тіскебасарлар</option>
+        <option value="2" {% if category == '2' %}selected{% endif %}>Негізгі тағамдар</option>
+        <option value="3" {% if category == '3' %}selected{% endif %}>Десерттер</option>
+      </select>
+    </label>
+    <label>
+      <span>Макс. баға (₸)</span>
+      <input type="number" name="max_price" value="{{ max_price }}" placeholder="10000" min="0" step="500">
+    </label>
+    <button class="btn fill no-arrow" type="submit">Табу</button>
+  </form>
+
+  <p class="lead" style="margin-bottom:24px">Табылды: {{ results|length }} тағам</p>
+
+  {% if results %}
+  <div class="list">
+    {% for dish in results %}
+    <div class="row">
+      <div>
+        <span class="eb">{{ dish.category_name }}</span>
+        <h3><a href="/dish/{{ dish.id }}">{{ dish.name }}</a></h3>
+        <small>{{ dish.description }}</small>
+      </div>
+      <b>{{ dish.price|price }}</b>
+      <div class="row-actions">
+        <form method="post" action="/cart/add/{{ dish.id }}">
+          <input type="hidden" name="next_url" value="/search?q={{ q }}&category={{ category }}&max_price={{ max_price }}">
+          <button class="btn sm no-arrow" type="submit">+ Себетке</button>
+        </form>
+        <form method="post" action="/favorites/toggle/{{ dish.id }}">
+          <input type="hidden" name="next_url" value="/search?q={{ q }}&category={{ category }}&max_price={{ max_price }}">
+          <button class="fav {% if dish.id in fav_ids %}on{% endif %}" type="submit">
+            {% if dish.id in fav_ids %}♥{% else %}♡{% endif %}
+          </button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="empty">Сұранысыңыз бойынша тағам табылмады. Басқа сөз енгізіп көріңіз.</p>
+  {% endif %}
+</section>
+{% endblock %}

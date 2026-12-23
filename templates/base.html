@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}TERRA — Көкшетау{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="{{ page }}" class="{% if page == 'home' %}home{% endif %}">
+  <header>
+    <a class="logo" href="/">TERRA</a>
+    <button class="bg" aria-label="Мәзір" aria-expanded="false">☰</button>
+    <nav>
+      <a href="/about" class="{% if page == 'about' %}on{% endif %}">Біз туралы</a>
+      <a href="/menu" class="{% if page == 'menu' %}on{% endif %}">Мәзір</a>
+      <a href="/search" class="{% if page == 'search' %}on{% endif %}">Іздеу</a>
+      <a href="/contact" class="{% if page == 'contact' %}on{% endif %}">Байланыс</a>
+      {% if user %}
+        <a href="/cart" class="{% if page == 'cart' %}on{% endif %}">
+          Себет {% if cart_count > 0 %}<span class="badge">{{ cart_count }}</span>{% endif %}
+        </a>
+        <a href="/profile" class="{% if page == 'profile' %}on{% endif %}">
+          {% if user.avatar %}
+            <img class="hdr-ava" src="{{ user.avatar }}" alt="{{ user.username }}">
+          {% else %}
+            <span class="hdr-ava">{{ user.username[0]|upper }}</span>
+          {% endif %}
+          {{ user.username }}
+        </a>
+      {% else %}
+        <a href="/login" class="{% if page == 'login' %}on{% endif %}">Кіру</a>
+        <a href="/register" class="{% if page == 'register' %}on{% endif %}">Тіркелу</a>
+      {% endif %}
+    </nav>
+    <a class="btn hb" href="/contact#form">Үстел брондау</a>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>
+    <div class="fg">
+      <div class="logo">TERRA</div>
+      <div>
+        <h4>Мекенжай</h4>
+        <p>Көкшетау қаласы, Әуезов көшесі, 14</p>
+        <a href="tel:+77770347561">+7 777 034 7561</a>
+      </div>
+      <div>
+        <h4>Жұмыс уақыты</h4>
+        <p>Дс—Жм: 12:00—00:00</p>
+        <p>Сб—Жс: 10:00—00:00</p>
+      </div>
+      <div>
+        <h4>Әлеуметтік желі</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+    <p>© 2026 TERRA</p>
+  </footer>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

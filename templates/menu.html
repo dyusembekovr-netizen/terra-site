@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Толық мәзір — TERRA{% endblock %}
+{% block content %}
+<section class="wrap" style="padding-bottom:40px">
+  <a class="back" href="/">← Басты бетке</a>
+  <div class="two" style="margin-top:60px">
+    <div>
+      <span class="eb">TERRA · 2026 маусымы</span>
+      <h1 style="margin-top:24px">Толық<br><em>мәзір</em></h1>
+    </div>
+    <p class="lead">Мәзір табиғат ырғағымен бірге өзгеріп, күн сайын жаңаруы мүмкін.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:20px;padding-bottom:0">
+  <div class="tabs">
+    <button class="on" type="button" data-c="all">Барлығы</button>
+    <button type="button" data-c="1">Тіскебасарлар</button>
+    <button type="button" data-c="2">Негізгі</button>
+    <button type="button" data-c="3">Десерттер</button>
+    <form method="get" action="/search">
+      <input type="search" name="q" placeholder="Мәзірден іздеу…" aria-label="Іздеу">
+      <button class="btn sm no-arrow" type="submit">Іздеу</button>
+    </form>
+  </div>
+
+  {% for cat in categories %}
+  <div class="grp" data-c="{{ cat.id }}">
+    <div>
+      <span>{{ cat.num }}</span>
+      <h2>{{ cat.name }}</h2>
+    </div>
+    <div class="list">
+      {% for dish in cat.dishes %}
+      <div class="row">
+        <div>
+          <h3><a href="/dish/{{ dish.id }}">{{ dish.name }}</a></h3>
+          <small>{{ dish.description }}</small>
+        </div>
+        <b>{{ dish.price|price }}</b>
+        <div class="row-actions">
+          <form method="post" action="/cart/add/{{ dish.id }}">
+            <input type="hidden" name="next_url" value="/menu">
+            <button class="btn sm no-arrow" type="submit">+ Себетке</button>
+          </form>
+          <form method="post" action="/favorites/toggle/{{ dish.id }}">
+            <input type="hidden" name="next_url" value="/menu">
+            <button class="fav {% if dish.id in fav_ids %}on{% endif %}" type="submit" title="Таңдаулы">
+              {% if dish.id in fav_ids %}♥{% else %}♡{% endif %}
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <p class="note">Аллергияңыз немесе тағамға қатысты шектеулеріңіз болса, даяшыға хабарлаңыз</p>
+</section>
+{% endblock %}

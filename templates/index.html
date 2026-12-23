@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}TERRA — Көкшетау{% endblock %}
+{% block content %}
+<section class="hero img" style="--i:url(/static/img/hero.jpg);--o:.55">
+  <div>
+    <span class="eb" style="color:#d9b58a">Авторлық асхана · Көкшетау</span>
+    <h1>Уақыттан<br><em>озған дәм</em></h1>
+    <p>Маусымдық өнімдер, ашық от және шынайы дәм. Есте қалатын ерекше кешкі ас.</p>
+    <a class="btn" style="border:0;padding:0" href="/contact#form">Үстелге тапсырыс беру</a>
+  </div>
+  <div class="bar"><span>Әуезов көшесі, 14</span><span>Күн сайын 12:00—00:00</span></div>
+</section>
+
+<section class="light wrap">
+  <div class="phil">
+    <span>01</span>
+    <div>
+      <span class="eb">TERRA философиясы</span>
+      <h2 style="margin-top:22px">Біз үшін ас —<br><em>сезім тілі</em></h2>
+    </div>
+    <div>
+      <p>Мәзіріміздің негізі — шағын жергілікті шаруашылықтардың өнімдері. Біз маусым ырғағын ұстанып, әр ингредиенттің табиғи болмысын ашамыз.</p>
+      <a class="ln" href="/about">Толығырақ білу</a>
+    </div>
+  </div>
+</section>
+
+<div class="split">
+  <div class="img" style="--i:url(/static/img/chef.jpg);--o:.05"></div>
+  <div class="warm">
+    <span class="eb">Жерден дастарқанға дейін</span>
+    <h2>Қарапайым өнімдер.<br><em>Терең сезімдер.</em></h2>
+    <p>Бас аспаз Кемаль Аксой таныс жергілікті өнімдерді жаңа гастрономиялық әсерге айналдырады. Артық ештеңе жоқ — тек дәм, құрылым және от.</p>
+    <blockquote>«Өнімді күрделендірмей, оның үнін ашу керек»<small>Кемаль Аксой, бас аспаз</small></blockquote>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="two">
+    <div>
+      <span class="eb">Мәзірден таңдаулылар</span>
+      <h2 style="margin-top:22px">Маусым<br><em>тәрелкеде</em></h2>
+    </div>
+    <p class="lead">Мәзір табиғатпен бірге өзгереді. Барлық тағамдар дерекқордан жүктеледі.</p>
+  </div>
+  <div style="margin-top:70px">
+    <div class="list">
+      {% for dish in featured %}
+      <div class="row num">
+        <i>0{{ loop.index }}</i>
+        <div>
+          <h3><a href="/dish/{{ dish.id }}">{{ dish.name }}</a></h3>
+          <small>{{ dish.description }}</small>
+        </div>
+        <b>{{ dish.price|price }}</b>
+        <div class="row-actions">
+          <form method="post" action="/cart/add/{{ dish.id }}">
+            <input type="hidden" name="next_url" value="/">
+            <button class="btn sm no-arrow" type="submit">+ Себетке</button>
+          </form>
+          <form method="post" action="/favorites/toggle/{{ dish.id }}">
+            <input type="hidden" name="next_url" value="/">
+            <button class="fav {% if dish.id in fav_ids %}on{% endif %}" type="submit" title="Таңдаулы">
+              {% if dish.id in fav_ids %}♥{% else %}♡{% endif %}
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <a class="btn" style="margin-top:50px" href="/menu">Толық мәзірді көру</a>
+</section>
+
+<section class="light wrap">
+  <span class="eb">Алдағы кештер</span>
+  <h2 style="margin:22px 0 60px">Афиша</h2>
+  <div class="info">
+    <div>
+      <small>14 қараша · 19:00</small>
+      <h3>Дегустациялық<br>кешкі ас</h3>
+      <p>Бас аспаздан алты қадамдық маусымдық сет.</p>
+      <a class="ln" href="/contact#form">Брондау</a>
+    </div>
+    <div>
+      <small>28 қараша · 20:00</small>
+      <h3>Шарап<br>кеші</h3>
+      <p>Сомелье таңдаған шараптар мен жеңіл тағамдар.</p>
+      <a class="ln" href="/contact#form">Брондау</a>
+    </div>
+    <div>
+      <small>5 желтоқсан · 18:00</small>
+      <h3>Жаңа маусымдық<br>мәзір</h3>
+      <p>Қысқы мәзірдің алғашқы тұсаукесері.</p>
+      <a class="ln" href="/contact#form">Брондау</a>
+    </div>
+  </div>
+</section>
+
+<section class="deep wrap">
+  <span class="eb">Атмосфера</span>
+  <h2 style="margin:22px 0 50px">Біздің<br><em>кеңістік</em></h2>
+  <div class="gal">
+    <img src="/static/img/hero.jpg" alt="Зал" loading="lazy">
+    <img src="/static/img/login.jpg" alt="Дастархан" loading="lazy">
+    <img src="/static/img/chef.jpg" alt="Негізгі тағам" loading="lazy">
+    <img src="/static/img/table.jpg" alt="Үстел" loading="lazy">
+    <img src="/static/img/contact.jpg" alt="Жарық" loading="lazy">
+  </div>
+</section>
+
+<section class="wrap">
+  <span class="eb">Қонақтар пікірі</span>
+  <h2 style="margin:22px 0 50px">Олар<br><em>айтады</em></h2>
+  <div class="rev">
+    <blockquote>«Қозы еті мен жылы жарық — осында қайта оралғым келеді.»<small>Айгерім К., қонақ</small></blockquote>
+    <blockquote>«Нағыз маусымдық мәзір. Әр тағамның өз әңгімесі бар.»<small>Данияр С., қонақ</small></blockquote>
+    <blockquote>«Атмосфера мен қызмет көрсету өте жоғары деңгейде.»<small>Marina V., қонақ</small></blockquote>
+  </div>
+</section>
+
+<section class="cta img" style="--i:url(/static/img/table.jpg);--o:.6">
+  <span class="eb">Үстеліңіз дайын</span>
+  <h2>Кешкі асқа<br><em>кездесейік</em></h2>
+  <a class="btn fill" href="/contact#form">Үстелге тапсырыс беру</a>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Жеке кабинет — TERRA{% endblock %}
+{% block content %}
+<section class="wrap" style="padding-bottom:40px">
+  <span class="eb">Жеке кабинет</span>
+  <h1 style="margin-top:20px">Менің<br><em>профилім</em></h1>
+  {% if saved == '1' %}<p class="ok-msg">Профиль деректері жаңартылды.</p>{% endif %}
+  {% if saved == 'avatar' %}<p class="ok-msg">Аватар сәтті жүктелді.</p>{% endif %}
+  {% if error %}<p class="err-msg">{{ error }}</p>{% endif %}
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="me">
+    <div class="card">
+      <div class="ava">
+        {% if user.avatar %}
+          <img src="{{ user.avatar }}" alt="{{ user.username }}">
+        {% else %}
+          {{ user.username[0]|upper }}
+        {% endif %}
+      </div>
+      <h3 style="font-size:2rem">{{ user.username }}</h3>
+      <p class="lead">{{ user.email }}</p>
+      <p style="font-size:13px;color:var(--m)">Тіркелген күні: {{ user.created_at }}</p>
+      <a class="btn sm no-arrow" href="/logout">Шығу</a>
+
+      <form class="profile-form" method="post" action="/profile/update">
+        <span class="eb">Профильді өңдеу</span>
+        <label>
+          <span>Аты-жөні</span>
+          <input type="text" name="username" value="{{ user.username }}" required>
+        </label>
+        <label>
+          <span>Электрондық пошта</span>
+          <input type="email" name="email" value="{{ user.email }}" required>
+        </label>
+        <button class="btn sm no-arrow" type="submit">Сақтау</button>
+      </form>
+
+      <form class="profile-form" method="post" action="/profile/avatar" enctype="multipart/form-data">
+        <span class="eb">Аватар жүктеу (JPG/PNG/WEBP, 2 МБ дейін)</span>
+        <label>
+          <span>Сурет таңдау</span>
+          <input type="file" name="avatar" accept=".jpg,.jpeg,.png,.webp" required>
+        </label>
+        <button class="btn sm no-arrow" type="submit">Аватарды жаңарту</button>
+      </form>
+    </div>
+
+    <div>
+      <h2 style="margin-bottom:24px;font-size:2.4rem">Таңдаулы тағамдар ({{ favorites|length }})</h2>
+      {% if favorites %}
+      <div class="list">
+        {% for dish in favorites %}
+        <div class="row">
+          <div>
+            <h3><a href="/dish/{{ dish.id }}">{{ dish.name }}</a></h3>
+            <small>{{ dish.description }}</small>
+          </div>
+          <b>{{ dish.price|price }}</b>
+          <div class="row-actions">
+            <form method="post" action="/cart/add/{{ dish.id }}">
+              <input type="hidden" name="next_url" value="/profile">
+              <button class="btn sm no-arrow" type="submit">+ Себетке</button>
+            </form>
+            <form method="post" action="/favorites/toggle/{{ dish.id }}">
+              <input type="hidden" name="next_url" value="/profile">
+              <button class="fav on" type="submit" title="Алып тастау">✕</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+        <p class="empty">Әзірге таңдаулы тағам жоқ. <a class="ln" href="/menu">Мәзірден қосу</a></p>
+      {% endif %}
+
+      <h2 style="margin:60px 0 24px;font-size:2.4rem">Менің брондауларым ({{ bookings|length }})</h2>
+      {% if bookings %}
+      <div class="list">
+        {% for b in bookings %}
+        <div class="row">
+          <div>
+            <h3>{{ b.booking_date }} · {{ b.booking_time }}</h3>
+            <small>{{ b.guests }} қонақ · {{ b.guest_name }} · {{ b.phone }}</small>
+          </div>
+          <b></b>
+          <form method="post" action="/booking/delete/{{ b.id }}">
+            <button class="fav on" type="submit" title="Бас тарту">✕</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+        <p class="empty">Брондаулар жоқ. <a class="ln" href="/contact#form">Үстел брондау</a></p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Байланыс — TERRA{% endblock %}
+{% block content %}
+<div class="split">
+  <div>
+    <span class="eb">Байланыс</span>
+    <h1>Сізді<br><em>күтеміз</em></h1>
+    <p class="lead">Кешкі асқа үстел таңдаңыз немесе ерекше іс-шара туралы бізбен хабарласыңыз.</p>
+  </div>
+  <div class="img" style="--i:url(/static/img/contact.jpg);--o:.3"></div>
+</div>
+
+<section class="wrap" id="form">
+  <div class="two top">
+    <div>
+      <span class="eb">Брондау</span>
+      <h2 style="margin-top:22px">Үстелді<br><em>брондаңыз</em></h2>
+      {% if booked %}
+        <p class="ok-msg">Брондау сәтті сақталды! {% if user %}<a class="ln" href="/profile">Жеке кабинеттен көру</a>{% endif %}</p>
+      {% endif %}
+    </div>
+    <form class="add bkf" id="bk" method="post" action="/book">
+      <label>
+        <span>Аты-жөні</span>
+        <input name="guest_name" value="{{ user.username if user else '' }}" required>
+      </label>
+      <label>
+        <span>Телефон</span>
+        <input name="phone" type="tel" required placeholder="+7 777 000 00 00">
+      </label>
+      <label>
+        <span>Күні</span>
+        <input name="booking_date" type="date" required>
+      </label>
+      <label>
+        <span>Уақыты</span>
+        <select name="booking_time"></select>
+      </label>
+      <label>
+        <span>Қонақ саны</span>
+        <select name="guests"></select>
+      </label>
+      <button class="btn" type="submit">Брондау</button>
+    </form>
+  </div>
+</section>
+
+<section class="light wrap" id="book">
+  <div class="info">
+    <div>
+      <small>Мекенжай</small>
+      <h3>Көкшетау қаласы,<br>Әуезов көшесі, 14</h3>
+      <a class="ln" href="https://maps.google.com/?q=Көкшетау+Әуезов+14" target="_blank" rel="noopener">Картадан ашу</a>
+    </div>
+    <div>
+      <small>Брондау</small>
+      <h3>+7 777 034 7561</h3>
+      <p>Күн сайын 12:00—00:00</p>
+      <a class="ln" href="tel:+77770347561">Қоңырау шалу</a>
+    </div>
+    <div>
+      <small>Жұмыс уақыты</small>
+      <h3>Дс—Жм<br>12:00—00:00</h3>
+      <p>Сб—Жс: 10:00—00:00</p>
+    </div>
+  </div>
+</section>
+
+<section class="deep wrap" style="padding-top:0">
+  <iframe class="map" title="TERRA карта" loading="lazy" src="https://maps.google.com/maps?q=%D0%9A%D3%A9%D0%BA%D1%88%D0%B5%D1%82%D0%B0%D1%83+%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2+14&output=embed"></iframe>
+</section>
+{% endblock %}
